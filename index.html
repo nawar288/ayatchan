@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عيد ميلاد سعيد ألانا تشان</title>
+<meta name="claude:search" content="صفحة تهنئة عيد ميلاد تفاعلية إلى ألانا تشان. هدية تنفتح، ألعاب نارية وبالونات، وكيكة بشموع تنطفئ بلمسة. A birthday greeting card with fireworks.">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#160a2c;--pink:#ff6fae;--gold:#ffd36b;--text:#fff4fb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tajawal,sans-serif;background:radial-gradient(circle at 50% 20%,#4a1c6b,var(--bg) 70%) fixed;color:var(--text);min-height:100vh;overflow-x:hidden;text-align:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+#balloons{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.b{position:absolute;bottom:-140px;width:52px;height:66px;border-radius:50%;opacity:.8;animation:up linear infinite;box-shadow:inset -8px -10px 18px #0003,inset 8px 8px 14px #fff5}
+.b::after{content:"";position:absolute;top:100%;left:50%;width:1px;height:60px;background:#fff6}
+@keyframes up{to{transform:translateY(-130vh) rotate(12deg)}}
+main{position:relative;z-index:2;max-width:560px;margin:auto;padding:24px 18px 60px}
+.scene{display:flex;flex-direction:column;align-items:center;gap:22px;animation:in .9s ease both}
+.scene[hidden]{display:none}
+#intro{min-height:85vh;justify-content:center}
+@keyframes in{from{opacity:0;transform:translateY(30px) scale(.95)}}
+h1{font-family:Lalezar,Tajawal,sans-serif;font-weight:400;line-height:1.35;font-size:clamp(2rem,9vw,3.4rem)}
+.name{display:block;font-size:1.35em;background:linear-gradient(90deg,var(--gold),var(--pink),#9ee7ff,var(--gold));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:300%}}
+button{font:700 1.1rem Tajawal,sans-serif;cursor:pointer;border:0;color:inherit;background:none}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.pill{background:linear-gradient(90deg,#ff4f9a,#b25cff);padding:13px 30px;border-radius:50px;box-shadow:0 6px 25px #ff4f9a66}
+</style>
+<style>
+.f{position:absolute;font-size:30px;line-height:1;animation:bob ease-in-out infinite alternate;opacity:.85}
+@keyframes bob{from{transform:translateY(-12vh) rotate(-25deg)}to{transform:translateY(22vh) rotate(25deg)}}
+.spark{position:fixed;z-index:6;pointer-events:none;color:var(--gold);animation:spark .9s ease-out forwards}
+@keyframes spark{to{transform:translateY(30px) scale(.2) rotate(180deg);opacity:0}}
+</style>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="balloons" aria-hidden="true"></div>
+<main>
+
+<style>
+#hello figure{width:calc(100% + 36px);position:relative}
+#hello img{display:block;width:100%;height:auto}
+#hello figcaption{position:absolute;left:8px;bottom:8px;font-size:.7rem;background:#0008;padding:1px 8px;border-radius:8px}
+</style>
+<section class="scene" id="hello">
+  <h1>عيد ميلاد سعيد<span class="name">ألانا تشان 🎂</span></h1>
+  <figure><img src="photo.jpg" alt="لاعب كرة قدم شايل كيكة عيد ميلاد بيها خمس شموع"><figcaption>تصميم</figcaption></figure>
+  <p>يلا تمنّي أمنية وانفخي على الشموع ✨</p>
+  <button class="pill" id="start">يلا 🌬️</button>
+</section>
+
+<style>
+#cake{position:relative;width:250px;height:215px;margin-top:10px}
+.tier{position:absolute;left:50%;transform:translateX(-50%);border-radius:16px 16px 8px 8px;box-shadow:inset 0 -12px 0 #0002}
+.t1{bottom:12px;width:230px;height:75px;background:linear-gradient(#fff0 0 20px,#ff8fc0 20px)  ,#fff1d6}
+.t2{bottom:86px;width:165px;height:62px;background:linear-gradient(#fff0 0 18px,#b980ff 18px),#fff1d6}
+.plate{position:absolute;bottom:0;left:0;right:0;height:13px;border-radius:50%;background:#e9e2f5}
+.candles{position:absolute;bottom:146px;left:55px;right:55px;display:flex;justify-content:space-between;align-items:flex-end}
+.c{position:relative;width:9px;height:42px;border-radius:3px;background:repeating-linear-gradient(45deg,#fff 0 5px,#ff6fae 5px 10px)}
+.c::before{content:"";position:absolute;bottom:100%;left:-2px;width:13px;height:22px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:radial-gradient(circle at 50% 70%,#fff 10%,var(--gold) 45%,#ff7a2f);box-shadow:0 0 18px 7px #ffb84766;animation:fl .25s infinite alternate;transition:opacity .4s}
+@keyframes fl{to{transform:scale(.86,1.12) rotate(4deg)}}
+.c.off::before{opacity:0;animation:none}
+.c.off::after{content:"";position:absolute;bottom:100%;left:0;width:8px;height:8px;border-radius:50%;background:#ddd9;filter:blur(3px);animation:smoke 1.6s ease-out forwards}
+@keyframes smoke{to{transform:translate(12px,-55px) scale(3);opacity:0}}
+.blowing .c:not(.off)::before{animation:bend .2s infinite alternate}
+@keyframes bend{from{transform:skewX(-25deg) scale(.8,.7)}to{transform:skewX(-45deg) scale(.65,.55)}}
+#hint{font-size:1.2rem;min-height:2em}
+#blow:disabled{opacity:.6}
+</style>
+<section class="scene" id="party" hidden>
+  <h1>عيد ميلاد سعيد<span class="name">ألانا تشان 🎂</span></h1>
+  <div id="cake" aria-hidden="true">
+    <div class="plate"></div><div class="tier t1"></div><div class="tier t2"></div>
+    <div class="candles"><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i></div>
+  </div>
+  <p id="hint">غمّضي عيونج وتمنّي أمنية، وبعدين انفخي على الشاشة واضغطي الزر</p>
+  <button class="pill" id="blow">انفخي 🌬️</button>
+</section>
+
+<style>
+#gift{width:180px;height:180px;position:relative;margin-top:30px;animation:wig 2s ease-in-out infinite}
+@keyframes wig{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-7deg)}80%{transform:rotate(7deg)}85%{transform:rotate(-5deg)}90%{transform:rotate(3deg)}}
+#gift span{position:absolute;display:block}
+.box{left:15px;right:15px;top:65px;bottom:0;background:linear-gradient(135deg,#ff6fae,#d92f7c);border-radius:0 0 14px 14px;box-shadow:0 20px 45px #0007}
+.lid{left:0;right:0;top:42px;height:36px;background:#ff85bd;border-radius:9px;box-shadow:0 5px 8px #0003}
+.rib{left:76px;width:28px;top:42px;bottom:0;background:var(--gold)}
+.bow{width:52px;height:38px;top:8px;border:11px solid var(--gold);border-radius:50% 50% 0 50%}
+.bow.l{left:40px}.bow.r{right:40px;transform:scaleX(-1)}
+</style>
+<section class="scene" id="intro" hidden>
+  <h1>عندج هدية<span class="name">ألانا تشان</span></h1>
+  <button id="gift" aria-label="افتحي الهدية"><span class="box"></span><span class="lid"></span><span class="rib"></span><span class="bow l"></span><span class="bow r"></span></button>
+  <p>اضغطي على الهدية حتى تفتحيها ✨</p>
+</section>
+
+<style>
+#env{font-size:130px;line-height:1.1;animation:wig 2s ease-in-out infinite}
+#roses{position:fixed;inset:0;z-index:4;overflow:hidden;pointer-events:none}
+#roses span{position:absolute;font-size:52px;line-height:1;animation:pop .7s ease backwards;transition:transform 1s ease-in,opacity 1s}
+@keyframes pop{from{opacity:0;transform:scale(0) rotate(-90deg)}}
+#roses span.gone{opacity:0;transform:translate(var(--x),-60vh) rotate(260deg)}
+</style>
+<section class="scene" id="letter" hidden style="min-height:85vh;justify-content:center">
+  <h1>وصلتج رسالة 💌</h1>
+  <button id="env" aria-label="افتحي الرسالة">✉️</button>
+  <p>اضغطي على الرسالة حتى تفتحيها</p>
+</section>
+<div id="roses" aria-hidden="true"></div>
+<style>
+.card{width:100%;background:#ffffff14;border:1px solid #ffffff33;border-radius:24px;padding:26px 20px;backdrop-filter:blur(10px);line-height:2.1;font-size:1.15rem}
+.card h2{font-family:Lalezar,sans-serif;font-weight:400;color:var(--gold);font-size:1.8rem}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.ghost{border:1px solid #fff6;border-radius:50px;padding:12px 24px}
+</style>
+<section class="scene" id="wish" hidden>
+  <div class="card">
+    <h2>إلى أعز صديقة 💖</h2>
+    <p>كل عام وإنتِ بخير يا ألانا تشان.</p>
+    <p>اليوم يومج، وأريدج تعرفين إنج من أغلى الناس على قلبي.</p>
+    <p>شكراً لأنج دائماً يمي، تسمعيني وتفرحين لفرحي.</p>
+    <p>أتمنالج سنة جديدة مليانة راحة وصحة ونجاح، وكل الأشياء اللي تحبيها.</p>
+    <p>وإن شاء الله نحتفل سوه بأعياد ميلاد هواية 🎂</p>
+    <p><strong>أحبج هواية ✨</strong></p>
+  </div>
+  <div class="row">
+    <button class="ghost" id="music">عيدي الموسيقى 🎵</button>
+  </div>
+</section>
+</main>
+<footer dir="ltr" style="position:relative;z-index:2;font-size:.8rem;opacity:.75;padding:0 0 14px;margin-top:-40px">from newa</footer>
+
+<script>
+const $=id=>document.getElementById(id), cv=$('fx'), g=cv.getContext('2d');
+const colors=['#ff6fae','#ffd36b','#9ee7ff','#b980ff','#7dffb2','#ffffff'];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W,H,parts=[],running=false,opened=false,audio,notes=[],show;
+function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',size);size();
+const pick=()=>colors[Math.random()*colors.length|0];
+function firework(x=W*(.15+Math.random()*.7),y=H*(.1+Math.random()*.4)){
+  if(calm)return;
+  const c=pick();
+  for(let i=0;i<70;i++){const a=i/70*Math.PI*2,s=1+Math.random()*4.5;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,d:.012+Math.random()*.012,c:Math.random()<.2?'#fff':c,r:2.4,gr:.05})}
+  go();
+}
+function confetti(){
+  if(calm)return;
+  for(let i=0;i<180;i++)parts.push({x:Math.random()*W,y:-Math.random()*H*.6,vx:Math.random()*2-1,vy:2+Math.random()*3,l:1,d:.003,c:pick(),r:4+Math.random()*4,gr:.01,sq:Math.random()*6});
+  go();
+}
+function go(){if(!running){running=true;requestAnimationFrame(draw)}}
+function draw(){
+  g.clearRect(0,0,W,H);
+  parts=parts.filter(p=>p.l>0&&p.y<H+20);
+  for(const p of parts){
+    p.x+=p.vx;p.y+=p.vy;p.vy+=p.gr;p.l-=p.d;g.globalAlpha=Math.max(p.l,0);g.fillStyle=p.c;
+    if(p.sq!==undefined){p.sq+=.15;g.fillRect(p.x,p.y,p.r,p.r*1.6*Math.abs(Math.cos(p.sq)))}
+    else{p.vx*=.97;p.vy*=.97;g.beginPath();g.arc(p.x,p.y,p.r*Math.max(p.l,0),0,7);g.fill()}
+  }
+  g.globalAlpha=1;
+  if(parts.length)requestAnimationFrame(draw);else running=false;
+}
+function play(){
+  try{
+    audio=audio||new (window.AudioContext||window.webkitAudioContext)();
+    audio.resume();
+    notes.forEach(o=>{try{o.stop()}catch(e){}});notes=[];
+    const f={G:392,A:440,B:494,C:523,D:587,E:659,F:698,H:784};
+    const tune="G.75 G.25 A1 G1 C1 B2 G.75 G.25 A1 G1 D1 C2 G.75 G.25 H1 E1 C1 B1 A2 F.75 F.25 E1 C1 D1 C2";
+    let t=audio.currentTime+.1;
+    for(const n of tune.split(' ')){
+      const len=parseFloat(n.slice(1))*.48,o=audio.createOscillator(),v=audio.createGain();
+      o.type='triangle';o.frequency.value=f[n[0]];
+      v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(.22,t+.03);v.gain.exponentialRampToValueAtTime(.0001,t+len);
+      o.connect(v);v.connect(audio.destination);o.start(t);o.stop(t+len);notes.push(o);t+=len;
+    }
+  }catch(e){}
+}
+function salvo(n){clearInterval(show);firework();show=setInterval(()=>{firework();if(--n<=0)clearInterval(show)},450)}
+for(let i=0;i<12&&!calm;i++){
+  const b=document.createElement('div');b.className='b';
+  b.style.cssText=`left:${Math.random()*92}%;background:${colors[i%5]};animation-duration:${10+Math.random()*9}s;animation-delay:-${Math.random()*14}s`;
+  $('balloons').appendChild(b);
+}
+const icons=['⚽','👑','🤍','⭐'];
+for(let i=0;i<14&&!calm;i++){
+  const e=document.createElement('span');e.className='f';e.textContent=icons[i%4];
+  e.style.cssText=`left:${i%2?Math.random()*14:80+Math.random()*12}%;top:${Math.random()*80}%;animation-duration:${3+Math.random()*4}s;animation-delay:-${Math.random()*6}s`;
+  $('balloons').appendChild(e);
+}
+let last=0;
+addEventListener('pointermove',ev=>{
+  if(calm||ev.timeStamp-last<60)return;last=ev.timeStamp;
+  const e=document.createElement('span');e.className='spark';e.textContent='✦';
+  e.style.cssText=`left:${ev.clientX}px;top:${ev.clientY}px`;
+  document.body.appendChild(e);setTimeout(()=>e.remove(),900);
+});
+const show1=id=>{$(id).hidden=false;scrollTo(0,0)};
+let stage=0;
+$('start').onclick=()=>{
+  opened=true;play();confetti();salvo(3);
+  $('hello').hidden=true;show1('party');
+};
+$('blow').onclick=()=>{
+  const btn=$('blow'),cake=$('cake'),c=cake.querySelectorAll('.c');
+  btn.disabled=true;cake.classList.add('blowing');$('hint').textContent='فوووو... 💨';
+  setTimeout(()=>{
+    cake.classList.remove('blowing');btn.disabled=false;stage++;
+    if(stage===1){c[0].classList.add('off');$('hint').textContent='أقوى شوي! 😄';btn.textContent='انفخي أقوى 🌬️'}
+    else if(stage===2){c[4].classList.add('off');c[1].classList.add('off');$('hint').textContent='بعد أقوى شوي، باقي شمعتين! 😤';btn.textContent='بكل قوتج 💨'}
+    else{
+      c.forEach(x=>x.classList.add('off'));btn.hidden=true;
+      $('hint').textContent='عفيه! إن شاء الله تتحقق أمنيتج 🌟';
+      confetti();salvo(5);
+      setTimeout(()=>{$('party').hidden=true;show1('intro')},2800);
+    }
+  },1100);
+};
+$('gift').onclick=()=>{
+  $('gift').disabled=true;confetti();salvo(3);
+  setTimeout(()=>{$('intro').hidden=true;show1('letter')},900);
+};
+const flowers=['🌹','🌹','🌹','🌷','🌸'];
+$('env').onclick=()=>{
+  $('letter').hidden=true;
+  for(let i=0;i<110;i++){
+    const e=document.createElement('span');e.textContent=flowers[i%5];
+    e.style.cssText=`left:${(i%10)*10+Math.random()*7-4}%;top:${(i/10|0)*9+Math.random()*6-3}%;animation-delay:${Math.random()*1.2}s;--x:${Math.random()*80-40}vw`;
+    $('roses').appendChild(e);
+  }
+  setTimeout(()=>$('roses').querySelectorAll('span').forEach(e=>e.classList.add('gone')),3500);
+  setTimeout(()=>{$('roses').textContent='';show1('wish');confetti();salvo(7)},4700);
+};
+$('music').onclick=play;
+addEventListener('pointerdown',e=>{if(opened&&!e.target.closest('button'))firework(e.clientX,e.clientY)});
+</script>
+</body>
+</html>
